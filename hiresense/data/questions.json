@@ -1,0 +1,178 @@
+[
+    {
+        "id": "be_py_1",
+        "text": "Explain the difference between list and tuple in Python.",
+        "role": "Backend Developer",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["mutable", "immutable", "change", "static", "performance", "memory"]
+    },
+    {
+        "id": "be_py_2",
+        "text": "How does Python manage memory? Explain garbage collection.",
+        "role": "Backend Developer",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["reference counting", "garbage collection", "heap", "stack", "generations", "cyclic"]
+    },
+    {
+        "id": "be_sys_1",
+        "text": "Design a scalable URL shortening service like Bit.ly.",
+        "role": "Backend Developer",
+        "difficulty": "Senior",
+        "q_type": "Technical",
+        "keywords": ["hashing", "database", "cache", "load balancer", "consistent hashing", "sharding", "uuid"]
+    },
+    {
+        "id": "fe_react_1",
+        "text": "What is the Virtual DOM and how does it improve performance?",
+        "role": "Frontend Developer",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["reconciliation", "diffing", "render", "actual dom", "batching", "update"]
+    },
+    {
+        "id": "fe_css_1",
+        "text": "Explain the Box Model in CSS.",
+        "role": "Frontend Developer",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["margin", "border", "padding", "content", "width", "height", "box-sizing"]
+    },
+    {
+        "id": "fe_perf_1",
+        "text": "How would you optimize the loading time of a large web application?",
+        "role": "Frontend Developer",
+        "difficulty": "Senior",
+        "q_type": "Technical",
+        "keywords": ["lazy loading", "code splitting", "compression", "cdn", "caching", "bundle size", "minification"]
+    },
+    {
+        "id": "swe_solid_1",
+        "text": "Explain the SOLID principles with examples.",
+        "role": "Software Engineer",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["single responsibility", "open closed", "liskov", "interface segregation", "dependency inversion", "maintainability"]
+    },
+    {
+        "id": "swe_sys_design_1",
+        "text": "How do you design a system to handle millions of requests per second?",
+        "role": "Software Engineer",
+        "difficulty": "Senior",
+        "q_type": "Technical",
+        "keywords": ["horizontal scaling", "load balancer", "caching", "database sharding", "asynchronous", "microservices"]
+    },
+    {
+        "id": "ai_trans_1",
+        "text": "Explain the architecture of the Transformer model.",
+        "role": "AI Engineer",
+        "difficulty": "Senior",
+        "q_type": "Technical",
+        "keywords": ["attention mechanism", "encoder", "decoder", "self-attention", "positional encoding", "multi-head"]
+    },
+    {
+        "id": "ai_overfit_1",
+        "text": "How do you prevent overfitting in deep learning models?",
+        "role": "AI Engineer",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["dropout", "data augmentation", "regularization", "early stopping", "batch normalization"]
+    },
+    {
+        "id": "de_etl_1",
+        "text": "What is the difference between ETL and ELT? When would you use which?",
+        "role": "Data Engineer",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["extract", "transform", "load", "data warehouse", "cloud", "compute power", "latency"]
+    },
+    {
+        "id": "de_stream_1",
+        "text": "Explain the difference between batch processing and stream processing.",
+        "role": "Data Engineer",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["real-time", "latency", "throughput", "windowing", "hadoop", "spark", "kafka"]
+    },
+    {
+        "id": "ds_ml_1",
+        "text": "Explain the bias-variance tradeoff.",
+        "role": "Data Scientist",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["overfitting", "underfitting", "training error", "test error", "complexity", "regularization"]
+    },
+    {
+        "id": "ds_stats_1",
+        "text": "What is p-value and how do you interpret it?",
+        "role": "Data Scientist",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["null hypothesis", "significance", "probability", "reject", "confidence interval"]
+    },
+    {
+        "id": "da_sql_1",
+        "text": "Explain the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN.",
+        "role": "Data Analyst",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["intersection", "match", "rows", "null", "all records", "table"]
+    },
+    {
+        "id": "da_viz_1",
+        "text": "How do you choose the right chart type for your data?",
+        "role": "Data Analyst",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["distribution", "comparison", "trend", "relationship", "composition", "audience"]
+    },
+    {
+        "id": "mkt_seo_1",
+        "text": "What are the key components of an effective SEO strategy?",
+        "role": "Marketing",
+        "difficulty": "Junior",
+        "q_type": "Technical",
+        "keywords": ["keywords", "backlinks", "content", "technical seo", "on-page", "off-page", "traffic"]
+    },
+    {
+        "id": "mkt_brand_1",
+        "text": "How would you measure the ROI of a social media campaign?",
+        "role": "Marketing",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["engagement", "conversion rate", "ctr", "cpc", "attribution", "leads", "sales"]
+    },
+    {
+        "id": "pm_roadmap_1",
+        "text": "How do you prioritize features for a product roadmap?",
+        "role": "Product Manager",
+        "difficulty": "Mid",
+        "q_type": "Technical",
+        "keywords": ["rice score", "moscow", "user value", "business value", "effort", "stakeholders", "data"]
+    },
+    {
+        "id": "pm_metrics_1",
+        "text": "What metrics would you track for a new B2B SaaS product?",
+        "role": "Product Manager",
+        "difficulty": "Senior",
+        "q_type": "Technical",
+        "keywords": ["churn", "mrr", "arr", "cac", "ltv", "nps", "retention", "activation"]
+    },
+    {
+        "id": "beh_star_1",
+        "text": "Tell me about a time you failed to meet a deadline. How did you handle it?",
+        "role": null,
+        "difficulty": "Mid",
+        "q_type": "Behavioral",
+        "keywords": ["communicated", "prioritized", "negotiated", "responsibility", "plan", "learned"]
+    },
+    {
+        "id": "beh_conflict_1",
+        "text": "Describe a conflict you had with a team member and how you resolved it.",
+        "role": null,
+        "difficulty": "Mid",
+        "q_type": "Behavioral",
+        "keywords": ["listened", "perspective", "compromise", "discussion", "professional", "resolution"]
+    }
+]

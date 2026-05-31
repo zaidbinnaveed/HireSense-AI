@@ -1,0 +1,23 @@
+{
+  "test_user": {
+    "id": "test_user",
+    "name": "Test User",
+    "history": [],
+    "strengths": [],
+    "weaknesses": []
+  },
+  "zaid": {
+    "id": "zaid",
+    "name": "Zaid",
+    "history": [],
+    "strengths": [],
+    "weaknesses": []
+  },
+  "zaid_bin_naveed": {
+    "id": "zaid_bin_naveed",
+    "name": "Zaid Bin Naveed",
+    "history": [],
+    "strengths": [],
+    "weaknesses": []
+  }
+}
