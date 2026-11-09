@@ -1,62 +1,105 @@
 # HireSense AI
 
-An AI-powered mock interview platform that simulates real job interviews, adapts to your experience level and domain, and delivers honest performance feedback.
+**An LLM-powered mock interviewer that adapts to your seniority and domain, streams the conversation in real time, and ends with a structured hiring-panel scorecard.**
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Groq](https://img.shields.io/badge/LLM-Llama%203.3%2070B%20on%20Groq-F55036)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+## Overview
+
+Most interview-practice tools ask a fixed list of questions. HireSense runs a conversation instead: an interviewer persona ("Jordan") follows a level-specific interview plan, probes vague answers, and stays in character. When you finish, a second model pass reads the full transcript and returns a scorecard in a strict JSON schema, which the UI renders as grades, a verdict, and specific feedback.
 
 ## Features
 
-- **Realistic AI Interviewer** — Jordan, a senior hiring manager, conducts the interview in natural conversation
-- **Domain-Specific** — Covers Frontend, Backend, Full Stack, ML, Data Science, DevOps, Mobile, Cybersecurity, Systems, and Product
-- **Level-Adaptive** — Fresh Graduate, Mid-Level, Senior, and Principal tracks with different question depth and structure
-- **Mixed Question Format** — Blend of technical questions (architecture, tradeoffs, problem solving) and behavioral/project questions
-- **Live Streaming** — Real-time response streaming for a natural interview feel
-- **Performance Report** — Detailed scorecard with grades, strengths, improvements, and verdict after each session
+- **Level-adaptive interview plans.** Separate structures for Fresh Graduate, Mid-Level, Senior, and Principal: warm-ups and fundamentals for juniors, system design and org-level strategy for senior tracks.
+- **Ten domains.** Frontend, Backend, Full Stack, ML, Data Science, DevOps, Mobile, Cybersecurity, Systems, and Product.
+- **Streamed responses.** Tokens arrive over Server-Sent Events, so the interviewer "talks" as it generates.
+- **Structured evaluation.** Five 0–100 scores (technical depth, communication, problem solving, confidence, relevance), an overall score, a letter grade, a hiring verdict from *Strong Hire* to *No Hire*, strengths, improvements, and a standout moment quoted from the transcript.
+- **Persona guardrails.** The system prompt forbids generic praise ("Great answer!") and breaking character, which keeps feedback honest.
 
-## Tech Stack
+## How it works
 
-**Frontend**
-- React + TypeScript + Vite
-- Tailwind-compatible inline styles
-- Google Fonts (Syne + Lora)
+```mermaid
+sequenceDiagram
+    participant U as Candidate (React)
+    participant A as FastAPI
+    participant L as Llama 3.3 70B (Groq)
+    U->>A: POST /chat/stream (history, role, level, domain)
+    A->>L: system prompt built from level plan + persona rules
+    L-->>A: token stream
+    A-->>U: text/event-stream
+    Note over U,A: repeat for each turn
+    U->>A: POST /feedback (full transcript)
+    A->>L: evaluator prompt, JSON-only schema
+    L-->>A: scorecard JSON
+    A-->>U: scores, grade, verdict, strengths, improvements
+```
+
+## Getting started
+
+**Prerequisites:** Python 3.10+, Node.js 18+, and a free [Groq API key](https://console.groq.com).
+
+```bash
+git clone https://github.com/zaidbinnaveed/HireSense-AI.git
+cd HireSense-AI
+```
 
 **Backend**
-- FastAPI (Python)
-- Groq API (LLaMA 3.3 70B)
-- Server-Sent Events for streaming
 
-## Getting Started
-
-### Prerequisites
-- Node.js 18+
-- Python 3.10+
-- Groq API key (free at console.groq.com)
-
-### Backend Setup
 ```bash
 cd api
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env                                  # then add GROQ_API_KEY
+uvicorn app:app --reload --port 8000
 ```
-Create a `.env` file in the `api/` folder:
-```
-GROQ_API_KEY=your_groq_api_key
-```
-```bash
-python app.py
-```
-Backend runs at `http://localhost:8000`
 
-### Frontend Setup
+**Frontend** (in a second terminal)
+
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-Frontend runs at `http://localhost:5173`
+
+Open http://localhost:5173.
+
+## Configuration
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `GROQ_API_KEY` | `api/.env` | Required. Authenticates calls to Groq. |
+| `VITE_API_URL` | `frontend/.env` | Backend URL. Defaults to `http://localhost:8000`. |
 
 ## Deployment
 
-- **Frontend** — Vercel (set root directory to `frontend`)
-- **Backend** — Railway (set root directory to `api`, add `GROQ_API_KEY` environment variable)
+- **Frontend:** Vercel, root directory `frontend`, with `VITE_API_URL` pointing at the deployed API.
+- **Backend:** Railway (or any container host), root directory `api`, with `GROQ_API_KEY` set.
+
+## Project structure
+
+```text
+api/
+├── app.py            FastAPI app: /chat/stream (SSE) and /feedback
+└── requirements.txt
+frontend/
+└── src/
+    ├── pages/        Landing, Interview, Results
+    ├── hooks/        useChat: streaming client and session state
+    └── components/   shared UI
+legacy/cli/           earlier rule-based terminal version with a fixed question bank
+```
+
+## Limitations
+
+- Scores come from an LLM judge and have not been calibrated against human interviewer ratings.
+- Sessions are held in the browser only; nothing is persisted server-side.
+- CORS is open (`*`) for local development and should be restricted before a public deployment.
 
 ## License
 
-MIT
+[MIT](LICENSE) © Zaid Bin Naveed
