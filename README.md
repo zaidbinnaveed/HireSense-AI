@@ -9,9 +9,13 @@
 ![Groq](https://img.shields.io/badge/LLM-Llama%203.3%2070B%20on%20Groq-F55036)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## Overview
+## From interview to feedback
 
-Most interview-practice tools ask a fixed list of questions. HireSense runs a conversation instead: an interviewer persona ("Jordan") follows a level-specific interview plan, probes vague answers, and stays in character. When you finish, a second model pass reads the full transcript and returns a scorecard in a strict JSON schema, which the UI renders as grades, a verdict, and specific feedback.
+1. **Choose a role and level.** The interviewer follows a plan tailored to that combination.
+2. **Answer a question.** Jordan can ask for detail when an answer is vague. The [client](frontend/) renders the conversation as it streams.
+3. **End the session.** The [API](api/app.py) sends the full transcript through a separate evaluation pass. The client turns structured JSON into grades and feedback.
+
+For a useful practice session, retry the same role and level with a more specific example. Compare the feedback on both answers.
 
 ## Features
 
